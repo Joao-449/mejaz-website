@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mazaj | مزاج — Wear Your Mood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <a href="#top" class="brand-lockup" id="brandHomeBtn">
+      <span class="brand-wordmark">mazaj</span>
+      <span class="brand-ar-tag">مزاج</span>
+    </a>
+
+    <div class="topbar-actions">
+      <button class="cart-pill" id="openCartBtn" type="button" aria-label="Open Cart">
+        <span class="cart-icon">🛍️</span>
+        <span id="cartBtnLabel">Cart</span>
+        <span class="cart-badge" id="cartCountBadge">0</span>
+      </button>
+
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" data-lang="en" type="button">English</button>
+        <button class="lang-btn" data-lang="ar" type="button">عربي</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Brand Hero & Overview Section -->
+    <section class="hero-section reveal">
+      <div class="hero-copy">
+        <span class="eyebrow" id="heroEyebrow">GLOBAL CLOTHING BRAND</span>
+        <h1 class="hero-title" id="heroTitle">
+          Wear your mood. <span class="gold-accent">Everywhere.</span>
+        </h1>
+        <p class="hero-desc" id="heroDesc">
+          <strong>mazaj (مزاج)</strong> is a contemporary clothing brand built around mood, movement,
+          and everyday comfort. Explore our signature white and black hoodies across four iconic
+          destinations—each with its own local currency and dedicated store checkout.
+        </p>
+
+        <div class="hero-highlights">
+          <div class="highlight-card">
+            <strong id="hl1Title">Signature Drops</strong>
+            <span id="hl1Sub">White &amp; Black Heavyweight Hoodies</span>
+          </div>
+          <div class="highlight-card">
+            <strong id="hl2Title">Local Pricing</strong>
+            <span id="hl2Sub">Fixed at 2 units in each country’s currency</span>
+          </div>
+          <div class="highlight-card">
+            <strong id="hl3Title">Single-Store Cart</strong>
+            <span id="hl3Sub">Shop one country store at a time</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Visual Showcase Card -->
+      <div class="hero-visual">
+        <div class="campaign-frame">
+          <div class="sash-stripe" aria-hidden="true"></div>
+          <div class="campaign-badge" id="campaignBadge">MAZAJ EDITION</div>
+          <div class="campaign-center">
+            <div class="campaign-logo">mazaj</div>
+            <div class="campaign-sub" id="campaignSub">Wear your mood.</div>
+            <div class="campaign-cities" id="campaignCities">
+              INDIA • EGYPT • USA • UAE
+            </div>
+          </div>
+          <div class="floating-tag tag-top" id="tagWhite">01 / PURE WHITE HOODIE</div>
+          <div class="floating-tag tag-bottom" id="tagBlack">02 / OBSIDIAN BLACK HOODIE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Four Regional Store Circles Section -->
+    <section class="regions-section reveal" id="regionsSection">
+      <div class="section-header">
+        <span class="section-tag" id="regionsTag">REGIONAL STORES</span>
+        <h2 class="section-title" id="regionsTitle">Choose Your Destination</h2>
+        <p class="section-subtitle" id="regionsSubtitle">
+          Select any circle below to enter that country’s store. Each store uses its own local
+          currency and separate cart total.
+        </p>
+      </div>
+
+      <div class="circles-grid" id="circlesGrid"></div>
+    </section>
+
+    <!-- Selected Country Storefront Section -->
+    <section class="storefront-section hidden" id="storefrontSection" aria-live="polite">
+      <div class="store-banner">
+        <div>
+          <button class="back-btn" id="backToCirclesBtn" type="button">
+            ← <span id="backBtnLabel">All Destinations</span>
+          </button>
+          <div class="store-heading-row">
+            <h2 class="store-title" id="storeTitle"></h2>
+            <span class="currency-chip" id="storeCurrencyChip"></span>
+          </div>
+          <p class="store-desc" id="storeDesc"></p>
+        </div>
+
+        <div class="store-rule-box" id="storeRuleBox">
+          Single-store checkout active: adding items from another country will ask to switch stores.
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+  </main>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer hidden" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <div>
+        <h3 id="cartTitle">Your Store Cart</h3>
+        <p class="cart-store-label" id="cartStoreLabel">No active store yet</p>
+      </div>
+      <button class="close-btn" id="closeCartBtn" type="button" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div class="cart-body" id="cartBody"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span id="cartTotalLabel">Total</span>
+        <strong id="cartTotalValue">0</strong>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-secondary" id="clearCartBtn" type="button">Clear</button>
+        <button class="btn-primary" id="checkoutBtn" type="button">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Store Switch Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="switchModalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="switchModalTitle">
+      <h3 id="switchModalTitle">Switch Store?</h3>
+      <p id="switchModalDesc">
+        Your cart currently has items from another country. You cannot combine items from different
+        stores in one order. Switch to the new store and reset the current cart?
+      </p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelSwitchBtn" type="button">Keep Current Cart</button>
+        <button class="btn-primary" id="confirmSwitchBtn" type="button">Switch &amp; Reset Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
